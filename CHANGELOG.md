@@ -4,6 +4,7 @@
 
 ### Fixed
 - Fixed a high-severity authorization vulnerability.
+- Fixed a high-severity information disclosure vulnerability.
 
 ## 1.0.16 - 2026-05-03
 
