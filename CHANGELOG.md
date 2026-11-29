@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- Managing sources and feeds, connecting or disconnecting a source, and using the cache utility now require the matching Social Feeds permission.
+- Only admins can now use environment variables in source settings.
+- Post content from `getContent()` is now HTML-encoded. If a template filters it (for example with `striptags` or `slice`), apply the filters to `post.text` instead.
+
 ### Fixed
 - Fixed a high-severity authorization vulnerability.
 - Fixed a high-severity information disclosure vulnerability.
