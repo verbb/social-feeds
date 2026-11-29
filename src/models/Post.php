@@ -6,6 +6,7 @@ use verbb\socialfeeds\SocialFeeds;
 use Craft;
 use craft\base\Model;
 use craft\helpers\DateTimeHelper;
+use craft\helpers\Html;
 use craft\helpers\Template;
 
 use DateTime;
@@ -69,7 +70,8 @@ class Post extends Model
 
         $content = $this->title ?: $this->text;
 
-        return Template::raw((string)$content);
+        // Provider text is plain text, so encode it before marking it safe for templates
+        return Template::raw(Html::encode((string)$content));
     }
 
     public function getSourceName(): ?string
@@ -140,7 +142,7 @@ class Post extends Model
 
     public function getFriendlyDate(DateTime $date): string
     {
-        $diff = (new DateTime)->diff($date);
+        $diff = (new DateTime())->diff($date);
 
         return self::humanDuration($diff);
     }
@@ -154,7 +156,7 @@ class Post extends Model
     {
         return ProviderHelper::getIcon($this->sourceType);
     }
-    
+
 
     // Deserializer Methods
     // =========================================================================

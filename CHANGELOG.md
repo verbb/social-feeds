@@ -5,6 +5,7 @@
 ### Fixed
 - Fixed a high-severity authorization vulnerability.
 - Fixed a high-severity information disclosure vulnerability.
+- Fixed a high-severity stored cross-site scripting vulnerability.
 
 ## 1.0.16 - 2026-05-03
 
