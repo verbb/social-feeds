@@ -4,8 +4,10 @@ namespace verbb\socialfeeds\controllers;
 use verbb\socialfeeds\SocialFeeds;
 
 use Craft;
+use craft\elements\User;
 use craft\web\Controller;
 
+use yii\web\ForbiddenHttpException;
 use yii\web\Response;
 
 use verbb\auth\Auth;
@@ -18,7 +20,7 @@ class AuthController extends Controller
     // Properties
     // =========================================================================
 
-    protected array|int|bool $allowAnonymous = ['connect', 'callback'];
+    protected array|int|bool $allowAnonymous = ['callback'];
 
 
     // Public Methods
@@ -36,6 +38,9 @@ class AuthController extends Controller
 
     public function actionConnect(): ?Response
     {
+        $this->requirePermission('socialFeeds-sources');
+        $this->requirePostRequest();
+
         $sourceHandle = $this->request->getRequiredParam('source');
 
         try {
@@ -45,6 +50,9 @@ class AuthController extends Controller
 
             // Keep track of which source instance is for, so we can fetch it in the callback
             Session::set('sourceHandle', $sourceHandle);
+
+            // Keep track of who started the connection, so the callback can check they're still allowed to finish it
+            Session::set('socialFeedsUserId', Craft::$app->getUser()->getId());
 
             return Auth::$plugin->getOAuth()->connect('social-feeds', $source);
         } catch (Throwable $e) {
@@ -63,7 +71,9 @@ class AuthController extends Controller
     {
         // Restore the session data that we saved before authorization redirection from the cache back to session
         Session::restoreSession($this->request->getParam('state'));
-        
+
+        $this->_requireAuthorizedInitiator();
+
         // Get both the origin (failure) and redirect (success) URLs
         $origin = Session::get('origin');
         $redirect = Session::get('redirect');
@@ -117,6 +127,9 @@ class AuthController extends Controller
 
     public function actionDisconnect(): ?Response
     {
+        $this->requirePermission('socialFeeds-sources');
+        $this->requirePostRequest();
+
         $sourceHandle = $this->request->getRequiredParam('source');
 
         if (!($source = SocialFeeds::$plugin->getSources()->getSourceByHandle($sourceHandle))) {
@@ -127,6 +140,32 @@ class AuthController extends Controller
         Auth::$plugin->getTokens()->deleteTokenByOwnerReference('social-feeds', $source->id);
 
         return $this->asModelSuccess($source, Craft::t('social-feeds', '{provider} disconnected.', ['provider' => $source->providerName]), 'source');
+    }
+
+
+    // Private Methods
+    // =========================================================================
+
+    private function _requireAuthorizedInitiator(): void
+    {
+        $userId = Session::get('socialFeedsUserId');
+
+        // Only accept callbacks for a connection started by a user who can still manage sources
+        if (!is_int($userId) && !(is_string($userId) && ctype_digit($userId))) {
+            throw new ForbiddenHttpException('The Social Feeds connection is no longer authorized.');
+        }
+
+        $user = Craft::$app->getUsers()->getUserById((int)$userId);
+
+        if (
+            !$user ||
+            $user->getStatus() !== User::STATUS_ACTIVE ||
+            $user->locked ||
+            $user->passwordResetRequired ||
+            !$user->can('socialFeeds-sources')
+        ) {
+            throw new ForbiddenHttpException('The Social Feeds connection is no longer authorized.');
+        }
     }
 
 }

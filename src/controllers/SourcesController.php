@@ -18,6 +18,18 @@ class SourcesController extends Controller
     // Public Methods
     // =========================================================================
 
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        $this->requireCpRequest();
+        $this->requirePermission('socialFeeds-sources');
+
+        return true;
+    }
+
     public function actionIndex(): Response
     {
         $sources = SocialFeeds::$plugin->getSources()->getAllSources();
@@ -90,7 +102,7 @@ class SourcesController extends Controller
 
         if ($sourceId) {
             $oldSource = $sourcesService->getSourceById($sourceId);
-            
+
             if (!$oldSource) {
                 throw new BadRequestHttpException("Invalid source ID: $sourceId");
             }
@@ -137,6 +149,7 @@ class SourcesController extends Controller
 
     public function actionRefreshSettings(): Response
     {
+        $this->requirePostRequest();
         $this->requireAcceptsJson();
 
         $sourcesService = SocialFeeds::$plugin->getSources();
@@ -145,7 +158,7 @@ class SourcesController extends Controller
         $setting = $this->request->getRequiredBodyParam('setting');
 
         $source = $sourcesService->getSourceByHandle($sourceHandle);
-        
+
         if (!$source) {
             throw new BadRequestHttpException("Invalid source: $sourceHandle");
         }
