@@ -6,7 +6,6 @@ use verbb\socialfeeds\SocialFeeds;
 use Craft;
 use craft\base\Model;
 use craft\helpers\DateTimeHelper;
-use craft\helpers\Html;
 use craft\helpers\Template;
 
 use DateTime;
@@ -59,7 +58,7 @@ class Post extends Model
         return null;
     }
 
-    public function getContent(): Markup
+    public function getContent(): Markup|string
     {
         // Allow sources to override content
         if ($source = $this->getSource()) {
@@ -70,8 +69,8 @@ class Post extends Model
 
         $content = $this->title ?: $this->text;
 
-        // Provider text is plain text, so encode it before marking it safe for templates
-        return Template::raw(Html::encode((string)$content));
+        // Provider text is plain text, so return it as a string for Twig to escape on output
+        return (string)$content;
     }
 
     public function getSourceName(): ?string

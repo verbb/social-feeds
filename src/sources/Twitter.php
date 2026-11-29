@@ -283,8 +283,9 @@ class Twitter extends OAuthSource
                 $author = $userItems[$item['author_id']] ?? null;
 
                 // We have to do some extra work to format the text with links, hashtags, mentions and images. X returns
-                // `&`, `<` and `>` as entities already, so don't encode those a second time.
-                $text = Html::encode($item['text'] ?? '', false);
+                // `&`, `<` and `>` as entities already, so don't encode those a second time. The text only sits in element
+                // content, so quotes can stay as they are.
+                $text = htmlspecialchars($item['text'] ?? '', ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
 
                 $processedLinks = [];
 
