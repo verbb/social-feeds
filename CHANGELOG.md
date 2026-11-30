@@ -8,8 +8,8 @@
 - `getContent()` now returns X (Twitter) posts with only safe links kept, and other posts as plain text that templates escape on output.
 
 ### Fixed
-- Fixed a high-severity authorization vulnerability.
-- Fixed a high-severity information disclosure vulnerability.
+- Fixed a high-severity authorization vulnerability. ([GHSA-vfwr-67c5-cv69](https://github.com/verbb/social-feeds/security/advisories/GHSA-vfwr-67c5-cv69))
+- Fixed a high-severity information disclosure vulnerability. ([GHSA-vfwr-67c5-cv69](https://github.com/verbb/social-feeds/security/advisories/GHSA-vfwr-67c5-cv69))
 - Fixed a high-severity stored cross-site scripting vulnerability.
 
 ## 1.0.16 - 2026-05-03
