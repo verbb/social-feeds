@@ -65,10 +65,10 @@
 - Update LinkedIn API version.
 
 ### Fixed
-- Fixed a high-severity authorization vulnerability.
+- Fixed a high-severity authorization vulnerability. ([GHSA-vfwr-67c5-cv69](https://github.com/verbb/social-feeds/security/advisories/GHSA-vfwr-67c5-cv69))
 - Fixed a high-severity stored cross-site scripting vulnerability.
 - Fixed OAuth callback transaction validation.
-- Fixed authorization for connecting and disconnecting OAuth sources.
+- Fixed authorization for connecting and disconnecting OAuth sources. ([GHSA-vfwr-67c5-cv69](https://github.com/verbb/social-feeds/security/advisories/GHSA-vfwr-67c5-cv69))
 - Fixed OAuth callback redirects being evaluated as Twig templates.
 
 ## 2.0.17 - 2026-09-14
