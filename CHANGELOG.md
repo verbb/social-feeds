@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.17 - 2026-11-30
 
 ### Changed
 - Managing sources and feeds, connecting or disconnecting a source, and using the cache utility now require the matching Social Feeds permission.
