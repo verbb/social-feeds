@@ -41,5 +41,8 @@
         "handle": "social-feeds",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/social-feeds/craft-5/CHANGELOG.md",
         "class": "verbb\\socialfeeds\\SocialFeeds"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
