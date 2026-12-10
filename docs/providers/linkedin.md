@@ -23,3 +23,19 @@ The public LinkedIn API doesn't allow fetching posts for a Profile, so use a Com
 LinkedIn provides the following types of content as posts.
 
 - Company Posts
+
+
+## API Version
+Social Feeds sends a `Linkedin-Version` header with each request, which pins the LinkedIn API version it was tested against. LinkedIn retires each version about a year after its release. If LinkedIn retires the version before you can update Social Feeds, you can set a newer version for the source in your [configuration](docs:get-started/configuration), using the source's handle as the key.
+
+```php
+return [
+    'sources' => [
+        'linkedIn' => [
+            'config' => [
+                'restVersion' => '202612',
+            ],
+        ],
+    ],
+];
+```
