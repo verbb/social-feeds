@@ -79,13 +79,9 @@ class Posts extends Component
                 $posts = array_merge($posts, $source->fetchPosts());
             }
 
-            // Order all posts by their date
+            // Order all posts by their date, newest first. PHP 8 deprecates comparators that return a boolean.
             usort($posts, function($a, $b) {
-                if ($a->dateCreated == $b->dateCreated) {
-                    return 0;
-                }
-
-                return $a->dateCreated < $b->dateCreated;
+                return $b->dateCreated <=> $a->dateCreated;
             });
 
             // Handle pagination with limit/offset
@@ -181,6 +177,7 @@ class Posts extends Component
             $acquired = $mutex->acquire($mutexName);
         } catch (Throwable $e) {
             $this->_logRefreshMutexError($source, $e);
+
             return;
         }
 
@@ -205,6 +202,7 @@ class Posts extends Component
 
             if (!$this->_sourceNeedsRefresh($source, $interval, $currentTime)) {
                 $this->_refreshAttempts[$mutexName] = clone $source->dateLastFetch;
+
                 return;
             }
 

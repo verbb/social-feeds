@@ -8,6 +8,9 @@
 ### Changed
 - Facebook and Instagram sources now use Meta’s Graph API v26.0, as Meta no longer supports v15.0 or v19.0. Set `config.graphApiVersion` for a source to use a different version.
 
+### Fixed
+- Fixed a PHP deprecation notice when getting posts with caching disabled.
+
 ## 2.0.27 - 2026-11-29
 
 ### Fixed
