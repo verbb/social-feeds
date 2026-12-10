@@ -5,6 +5,9 @@
 ### Added
 - Add the option to set a source’s LinkedIn API version with `config.restVersion` in `config/social-feeds.php`, for when LinkedIn retires a version before a plugin update is out.
 
+### Changed
+- Facebook and Instagram sources now use Meta’s Graph API v26.0, as Meta no longer supports v15.0 or v19.0. Set `config.graphApiVersion` for a source to use a different version.
+
 ## 2.0.27 - 2026-11-29
 
 ### Fixed

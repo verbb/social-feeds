@@ -57,3 +57,19 @@ Instagram provides the following types of content as posts.
 - Profile Posts (Posts from your Instagram profile)
 - Hashtags (Posts containing hashtags)
 - Tagged Posts (Posts you have been tagged in)
+
+
+## API Version
+Social Feeds uses Meta's Graph API v26.0. Meta supports each Graph API version for about two years. If Meta retires it before you can update Social Feeds, you can set a newer version for the source in your [configuration](docs:get-started/configuration), using the source's handle as the key.
+
+```php
+return [
+    'sources' => [
+        'instagram' => [
+            'config' => [
+                'graphApiVersion' => 'v27.0',
+            ],
+        ],
+    ],
+];
+```
