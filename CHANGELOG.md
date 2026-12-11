@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 - 2026-12-11
 
 ### Added
 - Add the option to set a source’s LinkedIn API version with `config.restVersion` in `config/social-feeds.php`, for when LinkedIn retires a version before a plugin update is out.
