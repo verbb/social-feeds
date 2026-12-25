@@ -77,7 +77,7 @@ The date the feed was last updated.
 
 **Type:** `string|null`
 
-The feed’s unique identifier, used in project config.
+The feed’s unique identifier.
 :::
 
 ## Methods
@@ -87,5 +87,5 @@ The feed’s unique identifier, used in project config.
 
 **Returns:** `array|null`
 
-Returns the [Source](docs:reference/source) objects included in the feed. Sources that no longer exist are left out.
+Returns the [Source](docs:reference/source) objects included in the feed that are enabled and connected to their provider. Disabled, unconnected and deleted sources are left out. Use `sources` for the IDs of every source selected in the feed.
 :::

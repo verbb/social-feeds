@@ -6,9 +6,7 @@ A post is one item fetched from a social media provider, such as a tweet, an Ins
 
 ```twig
 {% for post in craft.socialFeeds.getPosts('homepage', { limit: 10 }) %}
-    <a href="{{ post.url }}">
-        {{ post.getContent() }}
-    </a>
+    <p>{{ post.getContent() }}</p>
 
     {% set image = post.getImage() %}
 
@@ -16,7 +14,7 @@ A post is one item fetched from a social media provider, such as a tweet, an Ins
         <img src="{{ image.url }}" alt="{{ image.alt }}">
     {% endif %}
 
-    {{ post.author.name ?? '' }} · {{ post.getFriendlyDate(post.dateCreated) }}
+    {{ post.author.name ?? '' }} · <a href="{{ post.url }}">{{ post.getFriendlyDate(post.dateCreated) }}</a>
 {% endfor %}
 ```
 
@@ -37,7 +35,7 @@ The post’s ID on the provider, such as a YouTube video ID.
 
 **Type:** `string|null`
 
-The provider’s unique identifier for the post item. For most providers this matches `id`.
+The provider’s identifier for the item the post came from. Of the built-in providers, only YouTube sets this. It’s the playlist item’s ID for channel, user and playlist posts, and the video’s ID for search posts. It’s `null` for the others, so use `id` to identify a post.
 :::
 
 ::: reference
@@ -53,7 +51,7 @@ The post’s title, for providers that give posts one, such as YouTube or a Face
 
 **Type:** `string|null`
 
-The post’s main text or description, as plain text.
+The post’s main text or description. This is plain text, except for X (Twitter) posts, where it’s HTML with links for URLs, hashtags and mentions. Use `getContent()` to output either kind safely.
 :::
 
 ::: reference
@@ -141,7 +139,7 @@ The date the post was last updated on the provider, when the provider reports it
 
 **Type:** `verbb\socialfeeds\models\PostAuthor|null`
 
-The [Post Author](docs:reference/post-author) who published the post, or `null` when the provider doesn’t supply one.
+The [Post Author](docs:reference/post-author) who published the post. When the provider doesn’t supply one, this is either `null` or an author with empty values.
 :::
 
 ::: reference
@@ -215,7 +213,7 @@ Returns the display name of the post’s provider, such as `YouTube`.
 
 **Returns:** `Twig\Markup`
 
-Returns the post’s main content, ready to output. This is the `title` when the post has one, otherwise the `text`, HTML-encoded.
+Returns the post’s main content, ready to output. This is the `title` when the post has one, otherwise the `text`, HTML-encoded. X (Twitter) posts return their text with its links as HTML, so don’t place this inside another link.
 :::
 
 ::: reference

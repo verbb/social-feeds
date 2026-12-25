@@ -57,7 +57,7 @@ Whether the feed is enabled.
 
 **Type:** `[SourceInterface]`
 
-The feed’s sources. This field takes the same arguments as the [`sources`](docs:graphql/queries#the-sources-query) query.
+The feed’s enabled sources that are connected to their provider. This field takes the same arguments as the [`sources`](docs:graphql/queries#the-sources-query) query.
 :::
 
 ### The `SourceInterface` Interface
@@ -208,7 +208,7 @@ The post’s ID on the provider.
 
 **Type:** `String`
 
-The provider’s unique identifier for the post item.
+The provider’s identifier for the item the post came from. Of the built-in providers, only YouTube sets this, and it’s `null` for the others. Use `id` to identify a post.
 :::
 
 ::: reference
@@ -224,7 +224,7 @@ The post’s title, for providers that give posts one, such as YouTube. This is 
 
 **Type:** `String`
 
-The post’s main text or description.
+The post’s main text or description. This is plain text, except for X (Twitter) posts, where it’s HTML with links for URLs, hashtags and mentions.
 :::
 
 ::: reference
@@ -312,7 +312,7 @@ The date the post was last updated on the provider, when the provider reports it
 
 **Type:** `PostAuthorInterface`
 
-The author who published the post, or `null` when the provider doesn’t supply one.
+The author who published the post. When the provider doesn’t supply one, this is either `null` or an author with empty values.
 :::
 
 ::: reference
@@ -468,7 +468,7 @@ The kind of media item, either `image` or `video`.
 
 **Type:** `String`
 
-The URL of the image or video file.
+The URL of the image or video file. For Facebook videos this is the URL of Facebook’s embedded player, so show it in an `<iframe>` rather than a `<video>` tag.
 :::
 
 ::: reference

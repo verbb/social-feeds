@@ -8,6 +8,8 @@ In **GraphQL → Schemas**, edit the schema your frontend uses and enable **Quer
 
 Posts come from the same cache as your templates. When a source’s cache duration has passed, a query that requests its posts fetches fresh posts from the provider first, just like rendering a feed in Twig.
 
+Craft also caches the results of GraphQL queries, for one day by default, so repeating the same query can return older posts until that cache expires. To skip it, send an `X-Craft-Gql-Cache: no-cache` header with the request, or turn off Craft’s [`enableGraphqlCaching`](https://craftcms.com/docs/5.x/reference/config/general.html#enablegraphqlcaching) setting.
+
 ## Plugin Queries
 
 ### The `socialFeeds` Query
@@ -241,7 +243,7 @@ query SourcePosts($handle: [String]) {
             "dateCreated": "2026-11-10T14:05:00+11:00",
             "author": { "name": "Example Store", "photo": "https://example.com/profile.jpg" },
             "images": [
-              { "url": "https://example.com/post.jpg", "width": 1080, "height": 1350 }
+              { "url": "https://example.com/post.jpg", "width": null, "height": null }
             ]
           }
         ]

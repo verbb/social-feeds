@@ -1,10 +1,14 @@
 # Post Author
 
-A post author is the account that published a [post](docs:reference/post). Get it from a post’s `author` property, which is `null` when the provider doesn’t supply author details.
+A post author is the account that published a [post](docs:reference/post). Get it from a post’s `author` property. When the provider doesn’t supply author details, this is either `null` or an author with empty values, such as for Instagram hashtag posts, so check for a name before showing it.
 
 ```twig
-{% if post.author %}
-    <a href="{{ post.author.url }}">{{ post.author.name }}</a>
+{% if post.author and post.author.name %}
+    {% if post.author.url %}
+        <a href="{{ post.author.url }}">{{ post.author.name }}</a>
+    {% else %}
+        {{ post.author.name }}
+    {% endif %}
 {% endif %}
 ```
 
@@ -39,7 +43,7 @@ The author’s display name.
 
 **Type:** `string|null`
 
-The URL of the author’s profile on the provider.
+The URL of the author’s profile on the provider, when the provider reports it.
 :::
 
 ::: reference

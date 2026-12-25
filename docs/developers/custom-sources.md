@@ -125,7 +125,7 @@ Returns the provider name shown in the control panel and on posts. This is a sta
 
 **Returns:** `string`
 
-Returns the class of the OAuth provider the source connects with, such as a provider from [Auth](https://github.com/verbb/auth) or any `league/oauth2-client` provider. This is a static method and is required.
+Returns the class of the OAuth provider the source connects with. Use a provider from [Auth](https://github.com/verbb/auth), or extend a `league/oauth2-client` provider with a class that uses the `verbb\auth\base\ProviderTrait` trait and implements its `getBaseApiUrl()` method. This is a static method and is required.
 :::
 
 ::: reference

@@ -9,7 +9,7 @@ These examples use a feed with the handle `homepage`. Create the feed and add it
 
 <div class="social-posts">
     {% for post in posts %}
-        <a href="{{ post.url }}">
+        <article>
             {% set image = post.getImage() %}
 
             {% if image %}
@@ -17,15 +17,15 @@ These examples use a feed with the handle `homepage`. Create the feed and add it
             {% endif %}
 
             <p>{{ post.getContent() }}</p>
-            <small>{{ post.getSourceName() }}, {{ post.getFriendlyDate(post.dateCreated) }}</small>
-        </a>
+            <a href="{{ post.url }}">{{ post.getSourceName() }}, {{ post.getFriendlyDate(post.dateCreated) }}</a>
+        </article>
     {% else %}
         <p>No posts to show yet.</p>
     {% endfor %}
 </div>
 ```
 
-This shows the six newest posts from all the feed's sources, each linking to the original post. The same handle with `renderPosts()` outputs the plugin's ready-made cards instead.
+This shows the six newest posts from all the feed's sources, each linking to the original post. The link is kept separate from the content because X (Twitter) posts already contain links. The same handle with `renderPosts()` outputs the plugin's ready-made cards instead.
 
 ```twig
 {{ craft.socialFeeds.renderPosts('homepage', { limit: 6 }) }}

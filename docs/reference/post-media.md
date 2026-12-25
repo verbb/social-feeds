@@ -39,7 +39,7 @@ The kind of media item, either `image` or `video`.
 
 **Type:** `string|null`
 
-The URL of the image or video file.
+The URL of the image or video file. For Facebook videos this is the URL of Facebook’s embedded player, so show it in an `<iframe>` rather than a `<video>` tag.
 :::
 
 ::: reference

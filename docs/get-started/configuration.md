@@ -49,6 +49,8 @@ Whether to enable the cache for posts.
 **Type:** `mixed` · **Default:** `'PT6H'`
 
 When the cache is enabled, how long until the plugin checks for new posts. Accepts a [Date Interval](https://www.php.net/manual/en/dateinterval.construct.php) or a number of seconds.
+
+Set this to `false` to never check for new posts when they're requested, and fetch them with a [console command](docs:developers/console-commands) instead. You can only do this in the configuration file.
 :::
 
 

@@ -37,6 +37,8 @@ Twitter provides the following types of content as posts.
 - Mentions (Tweets which mention your Twitter user)
 - Lists (Tweets from a Twitter list)
 
+When you turn on more than one of Hashtags, Search, Mentions and Lists for a source, it only fetches tweets that match all of them. To combine them instead, create a source for each one and add them to the same feed.
+
 ## Seach Terms
 To search for tweets, you'll need to provide search terms in a particular format for Twitter's API to understand. This is fully documented on the [Twitter Search Tweets](https://developer.twitter.com/en/docs/twitter-api/tweets/search/integrate/build-a-query) docs.
 

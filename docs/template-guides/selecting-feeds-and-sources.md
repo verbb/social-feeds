@@ -40,7 +40,7 @@ Most templates only need a feed's handle, which you pass to `craft.socialFeeds.g
 
 `craft.socialFeeds.getFeedByHandle(handle)` returns the [Feed](docs:reference/feed) object with the given handle, or `null` if there isn't one. `handle` is required and must match exactly, including its case. Like `getFeedById()`, it returns disabled feeds.
 
-`craft.socialFeeds.getFeedByUid(uid)` works the same way with a feed's UID, which stays the same across environments when you use project config.
+`craft.socialFeeds.getFeedByUid(uid)` works the same way with a feed's UID. Feeds are stored in the database and aren't part of project config, so a feed you create separately in each environment has a different UID in each one. Use the handle when a template needs to work everywhere.
 
 ```twig
 {% set feed = craft.socialFeeds.getFeedByUid('a1b2c3d4-e5f6-7890-abcd-ef1234567890') %}
@@ -67,7 +67,8 @@ Use it when you want posts from a single account rather than a whole feed. A sou
 
 {% if source and source.enabled and source.isConnected() %}
     {% for post in source.getPosts({ limit: 4 }) %}
-        <a href="{{ post.url }}">{{ post.getContent() }}</a>
+        <p>{{ post.getContent() }}</p>
+        <a href="{{ post.url }}">View post</a>
     {% endfor %}
 {% endif %}
 ```

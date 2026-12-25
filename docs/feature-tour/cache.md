@@ -29,7 +29,7 @@ While this approach is a hands-off, convenient method - calling the API when ren
 ### Console Command
 Another method is to offload fetching new posts to a [console command](docs:developers/console-commands). This allows the process of fetching new posts to be completely in the background, not affecting your users when browsing the site. It also gives you the ability to refresh content on-demand, rather than relying on a timestamp expiring.
 
-To accomplish this, set `cacheDuration = false` in your plugin settings. This will ensure that when calling `getPosts()` or `renderPosts()` we **never** check for new posts. It will now only ever return results from the database.
+To accomplish this, set `'cacheDuration' => false` in your [configuration file](docs:get-started/configuration#cacheduration). This has to be done in the config file, because the **Cache Duration** setting in the control panel can't be turned off. When calling `getPosts()` or `renderPosts()` we'll then **never** check for new posts, and only ever return results from the database.
 
 Then, to setup our cache-fetching process, add a Cron job, or a Daemon at the desired interval to fetch new posts. You can call the following console command whenever you'd like to fetch new Posts.
 
@@ -45,6 +45,8 @@ Clearing the cache involves removing the `dateLastFetch` value for all Sources. 
 
 ## Deleting the Cache
 Deleting the cache should only be done when you understand the consequences of doing this, as it will likely lead to data lost. This will **permanantly** delete all the Posts in your `socialfeeds_posts` database table. To get Posts to show for your Feed/Source, they'll need to be fetched from the provider again.
+
+Deleting the cache doesn't fetch new Posts, so your Feeds will be empty until the `cacheDuration` has passed. To show Posts again straight away, also use **Reset Cache** in the same utility so they're fetched on the next render, or run the `social-feeds/posts/refresh-enabled-sources` [console command](docs:developers/console-commands).
 
 The reason this may result in data loss is that some providers have limits on how many posts are returned via their APIs. Twitter for example only returns tweets via their hashtags for the last 7 days. If your Feed has been running for a few months, accumulating that content, once deleted those posts will be unable to be fetched from the API again.
 
