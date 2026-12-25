@@ -427,6 +427,13 @@ class Facebook extends OAuthSource
                     $postText = $item['description'] ?? $item['title'] ?? $postText;
                 }
 
+                $url = $item['permalink_url'] ?? null;
+
+                // Videos and reels have a relative permalink
+                if ($url && str_starts_with($url, '/')) {
+                    $url = 'https://www.facebook.com' . $url;
+                }
+
                 $posts[] = new Post([
                     'sourceId' => $this->id,
                     'sourceHandle' => $this->handle,
@@ -434,7 +441,7 @@ class Facebook extends OAuthSource
                     'id' => $item['id'] ?? null,
                     'title' => $item['name'] ?? ($item['title'] ?? null),
                     'text' => $postText,
-                    'url' => $item['permalink_url'] ?? null,
+                    'url' => $url,
                     'postType' => $postType,
                     'likes' => $item['likes']['summary']['total_count'] ?? null,
                     'shares' => $item['shares']['count'] ?? null,
