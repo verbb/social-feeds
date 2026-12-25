@@ -6,6 +6,7 @@
 - Fixed an error when getting posts if the **Cache Duration** setting was a number of seconds saved from the control panel, was zero, or was empty.
 - Fixed a feed’s `sources` field in GraphQL returning every source on the site instead of the enabled, connected sources in the feed.
 - Fixed an error when querying a source’s `isConnected` field in GraphQL.
+- Fixed the **Mentions** option for X (Twitter) sources matching tweets that mention any account. It now only fetches tweets that mention the connected account.
 
 ## 2.1.1 - 2026-12-19
 

@@ -12,6 +12,7 @@ use verbb\socialfeeds\models\PostMedia;
 use craft\helpers\Html;
 use craft\helpers\HtmlPurifier;
 
+use Exception;
 use Throwable;
 
 use verbb\auth\helpers\Provider as ProviderHelper;
@@ -140,7 +141,7 @@ class Twitter extends OAuthSource
             }
 
             if ($this->enableMentions) {
-                $query[] = '(has:mentions)';
+                $query[] = '(@' . $this->_getConnectedUsername() . ')';
             }
 
             if ($this->enableLists) {
@@ -368,5 +369,22 @@ class Twitter extends OAuthSource
         ];
 
         return $rules;
+    }
+
+
+    // Private Methods
+    // =========================================================================
+
+    private function _getConnectedUsername(): string
+    {
+        $response = $this->request('GET', 'users/me');
+        $username = $response['data']['username'] ?? null;
+
+        // Without a username, the search would return tweets that have nothing to do with the account
+        if (!$username) {
+            throw new Exception('Unable to find the username of the connected account.');
+        }
+
+        return $username;
     }
 }
