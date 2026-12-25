@@ -95,6 +95,9 @@ class SourceInterface extends BaseInterfaceType
                 'name' => 'isConnected',
                 'type' => Type::boolean(),
                 'description' => 'Whether the source is connected.',
+                'resolve' => function($source) {
+                    return $source->isConnected();
+                },
             ],
             'posts' => [
                 'name' => 'posts',
