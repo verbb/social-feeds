@@ -8,6 +8,7 @@
 - Fixed an error when querying a source’s `isConnected` field in GraphQL.
 - Fixed the **Mentions** option for X (Twitter) sources matching tweets that mention any account. It now only fetches tweets that mention the connected account.
 - Fixed LinkedIn sources ignoring the `postsLimit` setting and the `--limit` console option, and always fetching 10 posts.
+- Fixed the URL of posts from YouTube search sources missing the video ID.
 
 ## 2.1.1 - 2026-12-19
 

@@ -169,6 +169,9 @@ class YouTube extends OAuthSource
                 $links = [];
                 $images = [];
 
+                // Playlist items refer to their video, but search results are the video itself
+                $videoId = $item['snippet']['resourceId']['videoId'] ?? $item['id'] ?? null;
+
                 $thumbnails = $item['snippet']['thumbnails'] ?? [];
                 $image = end($thumbnails);
 
@@ -197,11 +200,11 @@ class YouTube extends OAuthSource
                     'sourceId' => $this->id,
                     'sourceHandle' => $this->handle,
                     'sourceType' => self::$providerHandle,
-                    'id' => $item['snippet']['resourceId']['videoId'] ?? $item['id'] ?? null,
+                    'id' => $videoId,
                     'uid' => $item['id'] ?? null,
                     'title' => $item['snippet']['title'] ?? null,
                     'text' => $item['snippet']['description'] ?? null,
-                    'url' => 'https://www.youtube.com/watch?v=' . ($item['snippet']['resourceId']['videoId'] ?? null),
+                    'url' => 'https://www.youtube.com/watch?v=' . $videoId,
                     'likes' => $item['statistics']['likeCount'] ?? null,
                     'dateCreated' => $item['snippet']['publishedAt'] ?? null,
                     'data' => $item,
