@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed an error when getting posts if the **Cache Duration** setting was a number of seconds saved from the control panel, was zero, or was empty.
+
 ## 2.1.1 - 2026-12-19
 
 ### Changed

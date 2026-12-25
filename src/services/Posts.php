@@ -4,6 +4,7 @@ namespace verbb\socialfeeds\services;
 use verbb\socialfeeds\SocialFeeds;
 use verbb\socialfeeds\base\SourceInterface;
 use verbb\socialfeeds\models\Post;
+use verbb\socialfeeds\models\Settings;
 use verbb\socialfeeds\records\Post as PostRecord;
 
 use Craft;
@@ -150,7 +151,7 @@ class Posts extends Component
             return;
         }
 
-        $interval = DateTimeHelper::toDateInterval(ConfigHelper::durationInSeconds($settings->cacheDuration));
+        $interval = $this->_getCacheInterval($settings->cacheDuration);
         $currentTime = DateTimeHelper::currentUTCDateTime();
 
         if (!$this->_sourceNeedsRefresh($source, $interval, $currentTime) || !$source->id) {
@@ -271,6 +272,22 @@ class Posts extends Component
 
     // Private Methods
     // =========================================================================
+
+    private function _getCacheInterval(mixed $cacheDuration): DateInterval
+    {
+        // The control panel field saves an empty string when it's cleared, so use the default
+        if ($cacheDuration === null || $cacheDuration === '') {
+            $cacheDuration = (new Settings())->cacheDuration;
+        }
+
+        // It also saves a number of seconds as a string, which would be parsed as an interval such as `PT6H`
+        if (is_numeric($cacheDuration)) {
+            $cacheDuration = (int)$cacheDuration;
+        }
+
+        // A duration of zero isn't converted to an interval
+        return DateTimeHelper::toDateInterval(ConfigHelper::durationInSeconds($cacheDuration)) ?: new DateInterval('PT0S');
+    }
 
     private function _logRefreshMutexError(SourceInterface $source, Throwable $e): void
     {
