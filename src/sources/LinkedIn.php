@@ -139,6 +139,7 @@ class LinkedIn extends OAuthSource
                 'query' => [
                     'q' => 'author',
                     'author' => 'urn:li:organization:' . $company['id'],
+                    'count' => min($settings->postsLimit, 100), // Max 100 at API level
                 ],
             ]);
 
