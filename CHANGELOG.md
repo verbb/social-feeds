@@ -10,6 +10,8 @@
 - Fixed LinkedIn sources ignoring the `postsLimit` setting and the `--limit` console option, and always fetching 10 posts.
 - Fixed the URL of posts from YouTube search sources missing the video ID.
 - Fixed the URL of Facebook video and reel posts missing the domain.
+- Fixed Instagram posts not including their number of likes and comments.
+- Fixed posts from YouTube search sources not including their number of comments.
 
 ## 2.1.1 - 2026-12-19
 

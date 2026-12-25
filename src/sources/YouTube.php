@@ -206,6 +206,7 @@ class YouTube extends OAuthSource
                     'text' => $item['snippet']['description'] ?? null,
                     'url' => 'https://www.youtube.com/watch?v=' . $videoId,
                     'likes' => $item['statistics']['likeCount'] ?? null,
+                    'replies' => $item['statistics']['commentCount'] ?? null,
                     'dateCreated' => $item['snippet']['publishedAt'] ?? null,
                     'data' => $item,
                     'tags' => $item['snippet']['tags'] ?? null,

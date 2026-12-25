@@ -235,6 +235,8 @@ class Instagram extends OAuthSource
                     'text' => $item['caption'] ?? null,
                     'url' => $item['permalink'] ?? null,
                     'postType' => strtolower(($item['media_type'] ?? null)),
+                    'likes' => $item['like_count'] ?? null,
+                    'replies' => $item['comments_count'] ?? null,
                     'dateCreated' => $item['timestamp'] ?? null,
                     'data' => SocialFeedsHelper::scrubProviderSecrets($item),
                     'tags' => $tags,
