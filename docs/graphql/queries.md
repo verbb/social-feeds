@@ -14,7 +14,7 @@ Craft also caches the results of GraphQL queries, for one day by default, so rep
 
 ### The `socialFeeds` Query
 
-Returns the Social Feeds content the schema can read. It takes no arguments, and you select `feeds`, `feed`, `sources` or `source` inside it.
+Returns the Social Feeds content the schema can read. It takes no arguments, and you select `feeds`, `feed`, `sources`, `source` or `posts` inside it.
 
 ```graphql
 {
@@ -191,7 +191,7 @@ Returns a single [`SourceInterface`](docs:graphql/interfaces-types#the-sourceint
 
 ## Query Posts
 
-Request a source’s posts through its `posts` field, which returns a list of [`PostInterface`](docs:graphql/interfaces-types#the-postinterface-interface) objects with the newest first.
+Request a source’s posts through its `posts` field, or posts from every enabled, connected source with `posts` directly inside `socialFeeds`. Both take these arguments and return a list of [`PostInterface`](docs:graphql/interfaces-types#the-postinterface-interface) objects with the newest first.
 
 | Argument | Type | Description |
 | --- | --- | --- |

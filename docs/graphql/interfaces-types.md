@@ -6,7 +6,7 @@ Social Feeds adds interfaces to Craft’s GraphQL schema for its feeds, sources 
 
 ### The `SocialFeedsInterface` Interface
 
-The `socialFeeds` query returns this interface, which holds the plugin’s queries. Select `feeds`, `feed`, `sources` or `source` inside it, as described in [Queries](docs:graphql/queries#plugin-queries).
+The `socialFeeds` query returns this interface, which holds the plugin’s queries. Select `feeds`, `feed`, `sources`, `source` or `posts` inside it, as described in [Queries](docs:graphql/queries#plugin-queries).
 
 ### The `FeedInterface` Interface
 

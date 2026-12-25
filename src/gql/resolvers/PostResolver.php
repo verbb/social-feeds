@@ -1,6 +1,9 @@
 <?php
 namespace verbb\socialfeeds\gql\resolvers;
 
+use verbb\socialfeeds\SocialFeeds;
+use verbb\socialfeeds\base\SourceInterface;
+
 use craft\gql\base\Resolver;
 
 use GraphQL\Error\UserError;
@@ -13,7 +16,18 @@ class PostResolver extends Resolver
 
     public static function resolve($source, array $arguments, $context, ResolveInfo $resolveInfo): mixed
     {
-        return $source->getPosts(self::_normalizeArguments($arguments));
+        $arguments = self::_normalizeArguments($arguments);
+
+        if ($source instanceof SourceInterface) {
+            return $source->getPosts($arguments);
+        }
+
+        // Directly under `socialFeeds`, there's no source to get posts from, so use every source that a feed could
+        $sources = array_filter(SocialFeeds::$plugin->getSources()->getAllEnabledSources(), function($source) {
+            return $source->isConnected();
+        });
+
+        return SocialFeeds::$plugin->getPosts()->getPostsForSources($sources, $arguments);
     }
 
     public static function resolveOne($source, array $arguments, $context, ResolveInfo $resolveInfo)
