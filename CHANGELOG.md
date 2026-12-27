@@ -4,7 +4,7 @@
 
 ### Changed
 - Updated the minimum Auth requirement to `2.2.1`.
-- Updated Plugin Kit to 2.6.1 and the frontend build toolchain to Vite 8.3.8.
+- Updated Plugin Kit to 2.6.2 and the frontend build toolchain to Vite 8.4.6.
 
 ### Fixed
 - Fixed an error when getting posts if the **Cache Duration** setting was a number of seconds saved from the control panel, was zero, or was empty.
