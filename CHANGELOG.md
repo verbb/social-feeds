@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Updated Plugin Kit to 2.6.1 and the frontend build toolchain to Vite 8.3.8.
+
 ### Fixed
 - Fixed an error when getting posts if the **Cache Duration** setting was a number of seconds saved from the control panel, was zero, or was empty.
 - Fixed a feed’s `sources` field in GraphQL returning every source on the site instead of the enabled, connected sources in the feed.
