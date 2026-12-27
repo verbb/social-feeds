@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.2 - 2026-12-28
 
 ### Changed
 - Updated the minimum Auth requirement to `2.2.1`.
