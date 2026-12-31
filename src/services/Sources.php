@@ -88,6 +88,7 @@ class Sources extends Component
             $config['errorMessage'] = $e->getMessage();
             $config['expectedType'] = $config['type'];
             unset($config['type']);
+
             return new sourceTypes\MissingSource($config);
         }
     }
@@ -169,6 +170,7 @@ class Sources extends Component
 
         if ($runValidation && !$source->validate()) {
             SocialFeeds::info('Source not saved due to validation error.');
+
             return false;
         }
 
@@ -315,7 +317,7 @@ class Sources extends Component
             ->orderBy(['sortOrder' => SORT_ASC]);
     }
 
-    private function _getSourceRecordById(int $sourceId = null): ?SourceRecord
+    private function _getSourceRecordById(?int $sourceId = null): ?SourceRecord
     {
         if ($sourceId !== null) {
             $sourceRecord = SourceRecord::findOne(['id' => $sourceId]);

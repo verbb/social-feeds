@@ -225,7 +225,7 @@ class Feeds extends Component
             ->orderBy(['sortOrder' => SORT_ASC]);
     }
 
-    private function _getFeedRecordById(int $feedId = null): ?FeedRecord
+    private function _getFeedRecordById(?int $feedId = null): ?FeedRecord
     {
         if ($feedId !== null) {
             $feedRecord = FeedRecord::findOne(['id' => $feedId]);

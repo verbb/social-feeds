@@ -43,7 +43,7 @@ class SourcesController extends Controller
         ]);
     }
 
-    public function actionEdit(?string $handle = null, SourceInterface $source = null): Response
+    public function actionEdit(?string $handle = null, ?SourceInterface $source = null): Response
     {
         $sourcesService = SocialFeeds::$plugin->getSources();
 
